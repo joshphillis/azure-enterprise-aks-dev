@@ -79,7 +79,3 @@ Retired Army National Guard Major | Cloud & Platform Engineer
 GitHub: [@joshphillis](https://github.com/joshphillis)
 
 ```
-
----
-
-Let me know if you want to tailor this for Test and Prod later, or add architecture diagrams and deployment guides. You’re building this exactly right.

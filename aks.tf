@@ -28,13 +28,10 @@ resource "azurerm_kubernetes_cluster" "aks" {
     network_plugin      = "azure"
     network_plugin_mode = "overlay"
     network_policy      = "azure"
-
-    service_cidr   = "10.1.0.0/16"
-    dns_service_ip = "10.1.0.10"
-    pod_cidr       = "10.244.0.0/16"
-
-    # ⭐ UPDATED LINE
-    outbound_type = "userAssignedNATGateway"
+    service_cidr        = "10.1.0.0/16"
+    dns_service_ip      = "10.1.0.10"
+    pod_cidr            = "10.244.0.0/16"
+    outbound_type       = "userDefinedRouting"
   }
 
   tags = merge(
@@ -44,4 +41,11 @@ resource "azurerm_kubernetes_cluster" "aks" {
       workload    = "aks"
     }
   )
+
+  depends_on = [data.terraform_remote_state.landing_zone]
+
+  timeouts {
+    create = "30m"
+    delete = "30m"
+  }
 }
